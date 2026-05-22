@@ -1,0 +1,716 @@
+<!-- templates/books.html -->
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RITORIKA | Кітаптар</title>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+:root{
+    --primary:#2563EB;
+    --primary-dark:#1D4ED8;
+    --primary-light:#60A5FA;
+    --bg:#020617;
+    --card:#0F172A;
+    --text:#E2E8F0;
+    --muted:#94A3B8;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Montserrat Alternates', sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:
+        radial-gradient(circle at top left, rgba(37,99,235,0.16), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(96,165,250,0.12), transparent 30%),
+        linear-gradient(135deg,#020617,#0F172A);
+    color:var(--text);
+    overflow-x:hidden;
+    min-height:100vh;
+    position:relative;
+}
+
+/* ===================================================== */
+/* PARTICLES */
+/* ===================================================== */
+
+.particles{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.particles span{
+    position:absolute;
+    width:10px;
+    height:10px;
+    background:rgba(255,255,255,0.05);
+    border-radius:50%;
+    animation:float 18s linear infinite;
+    bottom:-120px;
+}
+
+.particles span:nth-child(1){left:8%; animation-duration:15s;}
+.particles span:nth-child(2){left:18%; animation-duration:12s; width:14px; height:14px;}
+.particles span:nth-child(3){left:30%; animation-duration:18s;}
+.particles span:nth-child(4){left:42%; animation-duration:20s;}
+.particles span:nth-child(5){left:58%; animation-duration:14s;}
+.particles span:nth-child(6){left:70%; animation-duration:22s; width:16px; height:16px;}
+.particles span:nth-child(7){left:82%; animation-duration:16s;}
+.particles span:nth-child(8){left:92%; animation-duration:24s;}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-120vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+/* ===================================================== */
+/* TOPBAR */
+/* ===================================================== */
+
+.topbar{
+    padding:24px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(2,6,23,0.7);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+}
+
+.logo{
+    font-size:34px;
+    font-weight:800;
+    letter-spacing:2px;
+    background:linear-gradient(90deg,#60A5FA,#2563EB,#93C5FD);
+    background-size:200%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:gradientMove 5s linear infinite;
+}
+
+@keyframes gradientMove{
+    0%{
+        background-position:0%;
+    }
+    100%{
+        background-position:200%;
+    }
+}
+
+.top-actions{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+/* ===================================================== */
+/* SEARCH */
+/* ===================================================== */
+
+.search-box{
+    position:relative;
+}
+
+.search-box input{
+    width:240px;
+    height:50px;
+    border:none;
+    outline:none;
+    border-radius:16px;
+    padding:0 18px 0 50px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    color:white;
+    transition:0.4s;
+}
+
+.search-box input:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 0 4px rgba(37,99,235,0.15);
+    width:280px;
+}
+
+.search-box i{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#64748B;
+}
+
+/* ===================================================== */
+/* HERO */
+/* ===================================================== */
+
+.hero{
+    padding:70px 7% 30px;
+    text-align:center;
+    animation:fadeUp 1s ease;
+}
+
+.hero-title{
+    font-size:64px;
+    font-weight:800;
+    line-height:1.1;
+    margin-bottom:20px;
+    background:linear-gradient(90deg,#FFFFFF,#60A5FA);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-text{
+    color:var(--muted);
+    max-width:760px;
+    margin:auto;
+    line-height:1.8;
+    font-size:17px;
+}
+
+/* ===================================================== */
+/* GRID */
+/* ===================================================== */
+
+.grid{
+    padding:50px 7% 80px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+/* ===================================================== */
+/* CARD */
+/* ===================================================== */
+
+.card{
+    position:relative;
+    overflow:hidden;
+    border-radius:30px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    transition:0.5s;
+    animation:cardShow 1s ease;
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.08),
+        transparent
+    );
+    transform:translateX(-100%);
+    transition:0.8s;
+    z-index:3;
+}
+
+.card:hover::before{
+    transform:translateX(100%);
+}
+
+.card:hover{
+    transform:translateY(-12px);
+    border-color:rgba(37,99,235,0.2);
+    box-shadow:
+        0 25px 50px rgba(0,0,0,0.4),
+        0 0 35px rgba(37,99,235,0.15);
+}
+
+/* ===================================================== */
+/* IMAGE */
+/* ===================================================== */
+
+.img{
+    position:relative;
+    height:360px;
+    overflow:hidden;
+}
+
+.img::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        to top,
+        rgba(2,6,23,0.95),
+        transparent
+    );
+}
+
+.img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:0.8s;
+}
+
+.card:hover .img img{
+    transform:scale(1.1);
+}
+
+/* ===================================================== */
+/* CATEGORY BADGE */
+/* ===================================================== */
+
+.badge{
+    position:absolute;
+    top:18px;
+    left:18px;
+    z-index:4;
+    padding:10px 14px;
+    border-radius:999px;
+    background:rgba(37,99,235,0.2);
+    border:1px solid rgba(37,99,235,0.3);
+    color:#93C5FD;
+    font-size:12px;
+    font-weight:700;
+    backdrop-filter:blur(12px);
+}
+
+/* ===================================================== */
+/* CONTENT */
+/* ===================================================== */
+
+.content{
+    padding:24px;
+}
+
+.title{
+    font-size:24px;
+    font-weight:800;
+    margin-bottom:10px;
+    line-height:1.3;
+}
+
+.author{
+    color:var(--muted);
+    margin-bottom:20px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+/* ===================================================== */
+/* FOOTER */
+/* ===================================================== */
+
+.footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:14px;
+}
+
+.rating{
+    color:#FACC15;
+    font-weight:700;
+    font-size:18px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.rating i{
+    animation:starGlow 2s infinite alternate;
+}
+
+@keyframes starGlow{
+    from{
+        text-shadow:0 0 5px rgba(250,204,21,0.5);
+    }
+
+    to{
+        text-shadow:0 0 18px rgba(250,204,21,1);
+    }
+}
+
+/* ===================================================== */
+/* BUTTON */
+/* ===================================================== */
+
+.open{
+    position:relative;
+    overflow:hidden;
+    padding:12px 18px;
+    border-radius:14px;
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+    color:white;
+    font-weight:700;
+    transition:0.4s;
+    box-shadow:0 10px 20px rgba(37,99,235,0.25);
+}
+
+.open::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.3),
+        transparent
+    );
+    transition:0.6s;
+}
+
+.open:hover::before{
+    left:100%;
+}
+
+.open:hover{
+    transform:translateY(-3px);
+    box-shadow:0 18px 35px rgba(37,99,235,0.4);
+}
+
+/* ===================================================== */
+/* ANIMATIONS */
+/* ===================================================== */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes cardShow{
+    from{
+        opacity:0;
+        transform:translateY(40px) scale(.95);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+/* ===================================================== */
+/* RESPONSIVE */
+/* ===================================================== */
+
+@media(max-width:900px){
+
+    .hero-title{
+        font-size:48px;
+    }
+
+}
+
+@media(max-width:700px){
+
+    .topbar{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .search-box input{
+        width:100%;
+    }
+
+    .hero-title{
+        font-size:38px;
+    }
+
+    .hero-text{
+        font-size:15px;
+    }
+
+}
+
+@media(max-width:500px){
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- PARTICLES -->
+<div class="particles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+
+    <div class="logo">
+        RITORIKA
+    </div>
+
+    <div class="top-actions">
+
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                placeholder="Кітап іздеу..."
+            >
+        </div>
+
+    </div>
+
+</div>
+
+<!-- HERO -->
+<div class="hero">
+
+    <div class="hero-title">
+        Онлайн кітаптар әлемі
+    </div>
+
+    <div class="hero-text">
+        Заманауи дизайн, анимация және ыңғайлы интерфейс арқылы
+        сүйікті кітаптарыңызды оқыңыз. Мыңдаған кітаптар сізді күтуде.
+    </div>
+
+</div>
+
+<!-- GRID -->
+<div class="grid">
+
+    {% for book in books %}
+
+    <!-- CARD -->
+    <div class="card">
+
+        <!-- IMAGE -->
+        <div class="img">
+
+            <div class="badge">
+                {{ book['category'] }}
+            </div>
+
+            <img src="{{ book['image'] }}" alt="">
+
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+
+            <div class="title">
+                {{ book['title'] }}
+            </div>
+
+            <div class="author">
+                <i class="fa-solid fa-user"></i>
+                {{ book['author'] }}
+            </div>
+
+            <div class="footer">
+
+                <div class="rating">
+                    <i class="fa-solid fa-star"></i>
+                    {{ book['rating'] }}
+                </div>
+
+                <a class="open" href="/book/{{ book['id'] }}">
+                    Ашу
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+
+/* ===================================================== */
+/* CARD 3D EFFECT */
+/* ===================================================== */
+
+const cards = document.querySelectorAll('.card');
+
+cards.forEach(card => {
+
+    card.addEventListener('mousemove', e => {
+
+        const rect = card.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const rotateY = ((x / rect.width) - 0.5) * 12;
+        const rotateX = ((y / rect.height) - 0.5) * -12;
+
+        card.style.transform = `
+            perspective(1000px)
+            rotateX(${rotateX}deg)
+            rotateY(${rotateY}deg)
+            translateY(-10px)
+        `;
+
+    });
+
+    card.addEventListener('mouseleave', () => {
+
+        card.style.transform = `
+            perspective(1000px)
+            rotateX(0)
+            rotateY(0)
+            translateY(0)
+        `;
+
+    });
+
+});
+
+/* ===================================================== */
+/* BUTTON CLICK EFFECT */
+/* ===================================================== */
+
+const buttons = document.querySelectorAll('.open');
+
+buttons.forEach(btn => {
+
+    btn.addEventListener('click', function(){
+
+        this.style.transform = 'scale(0.92)';
+
+        setTimeout(() => {
+
+            this.style.transform = '';
+
+        }, 150);
+
+    });
+
+});
+
+/* ===================================================== */
+/* SEARCH FILTER */
+/* ===================================================== */
+
+const searchInput = document.querySelector('.search-box input');
+
+searchInput.addEventListener('keyup', () => {
+
+    const value = searchInput.value.toLowerCase();
+
+    cards.forEach(card => {
+
+        const title = card.querySelector('.title')
+            .textContent
+            .toLowerCase();
+
+        const author = card.querySelector('.author')
+            .textContent
+            .toLowerCase();
+
+        if(title.includes(value) || author.includes(value)){
+
+            card.style.display = 'block';
+
+        } else {
+
+            card.style.display = 'none';
+
+        }
+
+    });
+
+});
+
+/* ===================================================== */
+/* SMOOTH APPEAR */
+/* ===================================================== */
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting){
+
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+
+        }
+
+    });
+
+});
+
+cards.forEach(card => {
+
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(40px)';
+    card.style.transition = '0.8s';
+
+    observer.observe(card);
+
+});
+
+</script>
+
+</body>
+</html>

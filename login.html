@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RITORIKA | Вход</title>
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+
+:root{
+    --primary:#2563EB;
+    --primary-light:#60A5FA;
+    --primary-dark:#1D4ED8;
+    --bg:#020617;
+    --card:#0F172A;
+    --text:#E2E8F0;
+    --muted:#94A3B8;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Montserrat Alternates', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+        radial-gradient(circle at top left, rgba(37,99,235,.18), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(96,165,250,.14), transparent 35%),
+        linear-gradient(135deg,#020617,#0F172A);
+    position:relative;
+    color:var(--text);
+}
+
+/* ===================================================== */
+/* PARTICLES */
+/* ===================================================== */
+
+.particles{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    z-index:0;
+}
+
+.particles span{
+    position:absolute;
+    display:block;
+    width:6px;
+    height:6px;
+    background:rgba(255,255,255,.12);
+    border-radius:50%;
+    animation: float 14s linear infinite;
+    bottom:-120px;
+}
+
+.particles span:nth-child(1){
+    left:10%;
+    width:8px;
+    height:8px;
+    animation-duration:18s;
+}
+
+.particles span:nth-child(2){
+    left:20%;
+    animation-duration:12s;
+}
+
+.particles span:nth-child(3){
+    left:35%;
+    width:12px;
+    height:12px;
+    animation-duration:20s;
+}
+
+.particles span:nth-child(4){
+    left:50%;
+    animation-duration:15s;
+}
+
+.particles span:nth-child(5){
+    left:65%;
+    width:10px;
+    height:10px;
+    animation-duration:22s;
+}
+
+.particles span:nth-child(6){
+    left:80%;
+    animation-duration:16s;
+}
+
+.particles span:nth-child(7){
+    left:90%;
+    width:14px;
+    height:14px;
+    animation-duration:24s;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+    10%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+/* ===================================================== */
+/* BACKGROUND GLOW */
+/* ===================================================== */
+
+.glow{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:.25;
+    animation:pulse 10s infinite alternate ease-in-out;
+}
+
+.glow1{
+    width:450px;
+    height:450px;
+    background:#2563EB;
+    top:-120px;
+    left:-120px;
+}
+
+.glow2{
+    width:350px;
+    height:350px;
+    background:#60A5FA;
+    right:-100px;
+    bottom:-100px;
+}
+
+@keyframes pulse{
+    from{
+        transform:scale(1);
+    }
+    to{
+        transform:scale(1.2);
+    }
+}
+
+/* ===================================================== */
+/* HOME BUTTON */
+/* ===================================================== */
+
+.home-btn{
+    position:absolute;
+    top:30px;
+    left:30px;
+    width:56px;
+    height:56px;
+    border-radius:18px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.1);
+    backdrop-filter:blur(20px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:22px;
+    text-decoration:none;
+    transition:.4s;
+    z-index:20;
+}
+
+.home-btn:hover{
+    transform:translateY(-4px) rotate(-10deg) scale(1.08);
+    background:var(--primary);
+    box-shadow:0 10px 25px rgba(37,99,235,.45);
+}
+
+/* ===================================================== */
+/* CARD */
+/* ===================================================== */
+
+.container{
+    width:100%;
+    max-width:470px;
+    padding:20px;
+    position:relative;
+    z-index:2;
+}
+
+.card{
+    position:relative;
+    overflow:hidden;
+    background:rgba(15,23,42,.7);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:36px;
+    padding:50px;
+    backdrop-filter:blur(25px);
+    box-shadow:
+        0 25px 50px rgba(0,0,0,.45),
+        inset 0 1px 1px rgba(255,255,255,.08);
+    animation:showCard 1s cubic-bezier(.17,.67,.3,1.33);
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        130deg,
+        transparent,
+        rgba(255,255,255,.05),
+        transparent
+    );
+    transform:translateX(-100%);
+    animation:shine 5s infinite;
+}
+
+@keyframes shine{
+    100%{
+        transform:translateX(100%);
+    }
+}
+
+@keyframes showCard{
+    from{
+        opacity:0;
+        transform:translateY(70px) scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+/* ===================================================== */
+/* LOGO */
+/* ===================================================== */
+
+.logo{
+    text-align:center;
+    font-size:42px;
+    font-weight:800;
+    letter-spacing:4px;
+    margin-bottom:12px;
+    background:linear-gradient(
+        90deg,
+        #93C5FD,
+        #2563EB,
+        #60A5FA
+    );
+    background-size:200%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:gradientMove 5s linear infinite;
+}
+
+@keyframes gradientMove{
+    0%{
+        background-position:0%;
+    }
+    100%{
+        background-position:200%;
+    }
+}
+
+.title{
+    text-align:center;
+    font-size:34px;
+    margin-bottom:12px;
+    font-weight:700;
+}
+
+.subtitle{
+    text-align:center;
+    color:var(--muted);
+    line-height:1.7;
+    margin-bottom:38px;
+    font-size:15px;
+}
+
+/* ===================================================== */
+/* FORM */
+/* ===================================================== */
+
+.form-group{
+    margin-bottom:24px;
+    animation:fadeUp 1s ease forwards;
+}
+
+.form-group:nth-child(1){
+    animation-delay:.3s;
+}
+
+.form-group:nth-child(2){
+    animation-delay:.5s;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.label{
+    display:block;
+    margin-bottom:10px;
+    font-size:14px;
+    font-weight:600;
+    color:#CBD5E1;
+}
+
+.input-box{
+    position:relative;
+}
+
+.input-box i{
+    position:absolute;
+    top:50%;
+    left:18px;
+    transform:translateY(-50%);
+    color:#64748B;
+    transition:.3s;
+    font-size:16px;
+}
+
+.input{
+    width:100%;
+    height:60px;
+    border-radius:18px;
+    border:1px solid rgba(255,255,255,.08);
+    background:rgba(255,255,255,.04);
+    padding:0 20px 0 55px;
+    color:white;
+    font-size:15px;
+    outline:none;
+    transition:.4s;
+}
+
+.input:focus{
+    border-color:var(--primary);
+    background:rgba(255,255,255,.08);
+    box-shadow:
+        0 0 0 5px rgba(37,99,235,.15),
+        0 10px 25px rgba(37,99,235,.12);
+    transform:translateY(-2px);
+}
+
+.input:focus + i{
+    color:var(--primary-light);
+}
+
+.input::placeholder{
+    color:#64748B;
+}
+
+/* ===================================================== */
+/* PASSWORD TOGGLE */
+/* ===================================================== */
+
+.password-toggle{
+    position:absolute;
+    right:18px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    color:#64748B;
+    transition:.3s;
+}
+
+.password-toggle:hover{
+    color:white;
+}
+
+/* ===================================================== */
+/* OPTIONS */
+/* ===================================================== */
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:32px;
+    flex-wrap:wrap;
+    gap:16px;
+}
+
+.remember{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:var(--muted);
+    font-size:14px;
+}
+
+.remember input{
+    width:18px;
+    height:18px;
+    accent-color:var(--primary);
+}
+
+.forgot{
+    text-decoration:none;
+    color:#60A5FA;
+    font-size:14px;
+    transition:.3s;
+}
+
+.forgot:hover{
+    color:white;
+    text-shadow:0 0 10px rgba(96,165,250,.7);
+}
+
+/* ===================================================== */
+/* BUTTON */
+/* ===================================================== */
+
+.btn{
+    width:100%;
+    height:60px;
+    border:none;
+    border-radius:18px;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    font-size:16px;
+    font-weight:700;
+    color:white;
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+    transition:.4s;
+    margin-bottom:25px;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+    box-shadow:
+        0 15px 30px rgba(37,99,235,.35),
+        0 0 20px rgba(37,99,235,.25);
+}
+
+.btn:active{
+    transform:scale(.96);
+}
+
+.btn::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,.3),
+        transparent
+    );
+    transition:.6s;
+}
+
+.btn:hover::before{
+    left:100%;
+}
+
+/* ===================================================== */
+/* FOOTER */
+/* ===================================================== */
+
+.footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:14px;
+}
+
+.footer a{
+    color:#60A5FA;
+    text-decoration:none;
+    font-weight:700;
+    transition:.3s;
+}
+
+.footer a:hover{
+    color:white;
+}
+
+/* ===================================================== */
+/* FLASH */
+/* ===================================================== */
+
+.flash{
+    margin-bottom:24px;
+    padding:16px;
+    border-radius:16px;
+    background:rgba(239,68,68,.1);
+    border:1px solid rgba(239,68,68,.25);
+    color:#FCA5A5;
+    text-align:center;
+    animation:shake .4s ease;
+}
+
+@keyframes shake{
+    0%,100%{
+        transform:translateX(0);
+    }
+    25%{
+        transform:translateX(-6px);
+    }
+    75%{
+        transform:translateX(6px);
+    }
+}
+
+/* ===================================================== */
+/* RESPONSIVE */
+/* ===================================================== */
+
+@media(max-width:600px){
+
+    .card{
+        padding:36px 26px;
+        border-radius:28px;
+    }
+
+    .title{
+        font-size:28px;
+    }
+
+    .logo{
+        font-size:36px;
+    }
+
+    .home-btn{
+        width:50px;
+        height:50px;
+        top:20px;
+        left:20px;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<div class="particles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- GLOW -->
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<!-- HOME BUTTON -->
+<a href="/" class="home-btn">
+    <i class="fa-solid fa-arrow-left"></i>
+</a>
+
+<!-- CONTAINER -->
+<div class="container">
+    <div class="card">
+
+        <!-- LOGO -->
+        <div class="logo">
+            RITORIKA
+        </div>
+
+        <!-- TITLE -->
+        <h1 class="title">
+            Вход в аккаунт
+        </h1>
+
+        <p class="subtitle">
+            Добро пожаловать обратно в мир онлайн-библиотеки.<br>
+            Войдите, чтобы продолжить чтение.
+        </p>
+
+        <!-- FLASH -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- FORM -->
+        <form method="POST">
+
+            <!-- EMAIL -->
+            <div class="form-group">
+                <label class="label">
+                    Электронная почта
+                </label>
+
+                <div class="input-box">
+                    <input
+                        type="email"
+                        name="email"
+                        class="input"
+                        placeholder="example@gmail.com"
+                        required
+                    />
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="form-group">
+                <label class="label">
+                    Пароль
+                </label>
+
+                <div class="input-box">
+                    <input
+                        type="password"
+                        name="password"
+                        id="password"
+                        class="input"
+                        placeholder="••••••••"
+                        required
+                    />
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <span class="password-toggle" id="togglePassword">
+                        <i class="fa-solid fa-eye"></i>
+                    </span>
+                </div>
+            </div>
+
+            <!-- OPTIONS -->
+            <div class="options">
+
+                <label class="remember">
+                    <input type="checkbox" name="remember">
+                    Запомнить меня
+                </label>
+
+                <a href="#" class="forgot">
+                    Забыли пароль?
+                </a>
+
+            </div>
+
+            <!-- BUTTON -->
+            <button type="submit" class="btn">
+                Войти
+            </button>
+
+        </form>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            Нет аккаунта?
+            <a href="/register">
+                Зарегистрироваться
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+/* ===================================================== */
+/* PASSWORD SHOW/HIDE */
+/* ===================================================== */
+
+const password = document.getElementById('password');
+const togglePassword = document.getElementById('togglePassword');
+
+togglePassword.addEventListener('click', () => {
+
+    const type = password.getAttribute('type') === 'password'
+        ? 'text'
+        : 'password';
+
+    password.setAttribute('type', type);
+
+    togglePassword.innerHTML =
+        type === 'password'
+        ? '<i class="fa-solid fa-eye"></i>'
+        : '<i class="fa-solid fa-eye-slash"></i>';
+
+});
+
+/* ===================================================== */
+/* BUTTON LOADING EFFECT */
+/* ===================================================== */
+
+const form = document.querySelector('form');
+const btn = document.querySelector('.btn');
+
+form.addEventListener('submit', () => {
+
+    btn.innerHTML = `
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        Вход...
+    `;
+
+    btn.style.opacity = '.9';
+
+});
+
+/* ===================================================== */
+/* INPUT ANIMATION */
+/* ===================================================== */
+
+const inputs = document.querySelectorAll('.input');
+
+inputs.forEach(input => {
+
+    input.addEventListener('mousemove', e => {
+
+        const rect = input.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        input.style.background = `
+            radial-gradient(
+                circle at ${x}px ${y}px,
+                rgba(255,255,255,.10),
+                rgba(255,255,255,.04)
+            )
+        `;
+
+    });
+
+    input.addEventListener('mouseleave', () => {
+
+        input.style.background = 'rgba(255,255,255,.04)';
+
+    });
+
+});
+
+/* ===================================================== */
+/* CARD PARALLAX */
+/* ===================================================== */
+
+const card = document.querySelector('.card');
+
+document.addEventListener('mousemove', e => {
+
+    const x = (window.innerWidth / 2 - e.pageX) / 40;
+    const y = (window.innerHeight / 2 - e.pageY) / 40;
+
+    card.style.transform = `
+        rotateY(${x}deg)
+        rotateX(${-y}deg)
+    `;
+
+});
+
+document.addEventListener('mouseleave', () => {
+
+    card.style.transform = `
+        rotateY(0deg)
+        rotateX(0deg)
+    `;
+
+});
+
+</script>
+
+</body>
+</html>

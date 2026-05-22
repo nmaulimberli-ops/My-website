@@ -1,0 +1,766 @@
+<!-- templates/landing.html -->
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RITORIKA | Онлайн Кітапхана</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Montserrat Alternates', sans-serif;
+        }
+
+        body{
+            background:#0F172A;
+            color:#E2E8F0;
+            overflow-x:hidden;
+        }
+
+        a{
+            text-decoration:none;
+            color:inherit;
+        }
+
+        /* ===================================================== */
+        /* NAVBAR */
+        /* ===================================================== */
+
+        .navbar{
+            width:100%;
+            padding:24px 7%;
+            position:fixed;
+            top:0;
+            left:0;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            z-index:999;
+            background:rgba(15,23,42,0.72);
+            backdrop-filter:blur(18px);
+            border-bottom:1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo{
+            font-size:30px;
+            font-weight:800;
+            color:#2563EB;
+            letter-spacing:2px;
+        }
+
+        .nav-links{
+            display:flex;
+            align-items:center;
+            gap:32px;
+        }
+
+        .nav-links a{
+            color:#CBD5E1;
+            font-size:15px;
+            transition:0.3s;
+            font-weight:500;
+        }
+
+        .nav-links a:hover{
+            color:#2563EB;
+        }
+
+        .nav-buttons{
+            display:flex;
+            align-items:center;
+            gap:16px;
+        }
+
+        .btn-outline{
+            padding:12px 22px;
+            border-radius:14px;
+            border:1px solid rgba(255,255,255,0.08);
+            background:rgba(255,255,255,0.04);
+            color:#E2E8F0;
+            transition:0.3s;
+        }
+
+        .btn-outline:hover{
+            background:#2563EB;
+            border-color:#2563EB;
+        }
+
+        .btn-primary{
+            padding:12px 24px;
+            border-radius:14px;
+            background:#2563EB;
+            color:white;
+            transition:0.3s;
+            border:none;
+            cursor:pointer;
+            font-weight:600;
+        }
+
+        .btn-primary:hover{
+            transform:translateY(-2px);
+        }
+
+        /* ===================================================== */
+        /* HERO */
+        /* ===================================================== */
+
+        .hero{
+            min-height:100vh;
+            padding:160px 7% 80px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:60px;
+        }
+
+        .hero-left{
+            flex:1;
+        }
+
+        .hero-badge{
+            display:inline-flex;
+            align-items:center;
+            gap:10px;
+            padding:12px 18px;
+            background:rgba(255,255,255,0.05);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:50px;
+            margin-bottom:26px;
+            backdrop-filter:blur(12px);
+        }
+
+        .hero-badge i{
+            color:#2563EB;
+        }
+
+        .hero-title{
+            font-size:72px;
+            line-height:1.1;
+            margin-bottom:28px;
+            font-weight:800;
+        }
+
+        .hero-title span{
+            color:#2563EB;
+        }
+
+        .hero-description{
+            font-size:18px;
+            color:#94A3B8;
+            line-height:1.8;
+            margin-bottom:40px;
+            max-width:650px;
+        }
+
+        .hero-buttons{
+            display:flex;
+            align-items:center;
+            gap:20px;
+        }
+
+        .hero-right{
+            flex:1;
+            display:flex;
+            justify-content:center;
+        }
+
+        .glass-card{
+            width:420px;
+            background:rgba(255,255,255,0.05);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:30px;
+            padding:34px;
+            backdrop-filter:blur(18px);
+            box-shadow:0 10px 40px rgba(0,0,0,0.35);
+        }
+
+        .book-preview{
+            width:100%;
+            height:500px;
+            border-radius:24px;
+            overflow:hidden;
+            margin-bottom:24px;
+        }
+
+        .book-preview img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+
+        .book-info{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .book-info h3{
+            font-size:22px;
+            margin-bottom:8px;
+        }
+
+        .book-info p{
+            color:#94A3B8;
+        }
+
+        .rating{
+            color:#2563EB;
+            font-weight:700;
+        }
+
+        /* ===================================================== */
+        /* FEATURES */
+        /* ===================================================== */
+
+        .features{
+            padding:100px 7%;
+        }
+
+        .section-title{
+            text-align:center;
+            font-size:52px;
+            margin-bottom:18px;
+            font-weight:800;
+        }
+
+        .section-subtitle{
+            text-align:center;
+            color:#94A3B8;
+            max-width:760px;
+            margin:auto;
+            line-height:1.8;
+            margin-bottom:70px;
+        }
+
+        .features-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+            gap:28px;
+        }
+
+        .feature-card{
+            background:rgba(255,255,255,0.05);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:28px;
+            padding:34px;
+            backdrop-filter:blur(18px);
+            transition:0.3s;
+        }
+
+        .feature-card:hover{
+            transform:translateY(-6px);
+            border-color:#2563EB;
+        }
+
+        .feature-icon{
+            width:68px;
+            height:68px;
+            border-radius:18px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:rgba(37,99,235,0.15);
+            margin-bottom:26px;
+        }
+
+        .feature-icon i{
+            color:#2563EB;
+            font-size:26px;
+        }
+
+        .feature-card h3{
+            font-size:24px;
+            margin-bottom:16px;
+        }
+
+        .feature-card p{
+            color:#94A3B8;
+            line-height:1.8;
+        }
+
+        /* ===================================================== */
+        /* BOOKS */
+        /* ===================================================== */
+
+        .books-section{
+            padding:100px 7%;
+        }
+
+        .books-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+            gap:28px;
+        }
+
+        .book-card{
+            background:rgba(255,255,255,0.05);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:26px;
+            overflow:hidden;
+            transition:0.3s;
+            backdrop-filter:blur(16px);
+        }
+
+        .book-card:hover{
+            transform:translateY(-6px);
+            border-color:#2563EB;
+        }
+
+        .book-image{
+            width:100%;
+            height:340px;
+            overflow:hidden;
+        }
+
+        .book-image img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+
+        .book-content{
+            padding:24px;
+        }
+
+        .book-category{
+            color:#2563EB;
+            font-size:13px;
+            margin-bottom:10px;
+            font-weight:600;
+        }
+
+        .book-title{
+            font-size:22px;
+            margin-bottom:10px;
+            font-weight:700;
+        }
+
+        .book-author{
+            color:#94A3B8;
+            margin-bottom:18px;
+        }
+
+        .book-footer{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        /* ===================================================== */
+        /* CTA */
+        /* ===================================================== */
+
+        .cta{
+            padding:120px 7%;
+        }
+
+        .cta-box{
+            background:rgba(255,255,255,0.05);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:40px;
+            padding:80px;
+            text-align:center;
+            backdrop-filter:blur(18px);
+        }
+
+        .cta-box h2{
+            font-size:54px;
+            margin-bottom:24px;
+            font-weight:800;
+        }
+
+        .cta-box p{
+            color:#94A3B8;
+            max-width:760px;
+            margin:auto;
+            line-height:1.8;
+            margin-bottom:36px;
+        }
+
+        /* ===================================================== */
+        /* FOOTER */
+        /* ===================================================== */
+
+        footer{
+            padding:50px 7%;
+            border-top:1px solid rgba(255,255,255,0.06);
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:20px;
+        }
+
+        footer p{
+            color:#94A3B8;
+        }
+
+        .footer-socials{
+            display:flex;
+            gap:18px;
+        }
+
+        .footer-socials a{
+            width:44px;
+            height:44px;
+            border-radius:14px;
+            background:rgba(255,255,255,0.05);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            transition:0.3s;
+        }
+
+        .footer-socials a:hover{
+            background:#2563EB;
+        }
+
+        /* ===================================================== */
+        /* RESPONSIVE */
+        /* ===================================================== */
+
+        @media(max-width:1100px){
+
+            .hero{
+                flex-direction:column;
+                text-align:center;
+            }
+
+            .hero-buttons{
+                justify-content:center;
+            }
+
+            .hero-title{
+                font-size:56px;
+            }
+        }
+
+        @media(max-width:860px){
+
+            .nav-links{
+                display:none;
+            }
+
+            .hero-title{
+                font-size:42px;
+            }
+
+            .section-title{
+                font-size:38px;
+            }
+
+            .cta-box{
+                padding:50px 30px;
+            }
+
+            .cta-box h2{
+                font-size:38px;
+            }
+
+            .glass-card{
+                width:100%;
+            }
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <!-- ===================================================== -->
+    <!-- NAVBAR -->
+    <!-- ===================================================== -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            RITORIKA
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Басты бет</a>
+            <a href="/books">Кітаптар</a>
+            <a href="/marketplace">Marketplace</a>
+            <a href="/community">Community</a>
+            <a href="/ai-chat">AI Assistant</a>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="/login" class="btn-outline">
+                Кіру
+            </a>
+
+            <a href="/register" class="btn-primary">
+                Тіркелу
+            </a>
+        </div>
+
+    </nav>
+
+    <!-- ===================================================== -->
+    <!-- HERO -->
+    <!-- ===================================================== -->
+
+    <section class="hero">
+
+        <div class="hero-left">
+
+            <div class="hero-badge">
+                <i class="fa-solid fa-book-open"></i>
+                Қазақстандағы премиум онлайн кітапхана
+            </div>
+
+            <h1 class="hero-title">
+                Болашақтың <span>цифрлық</span> кітап әлемі
+            </h1>
+
+            <p class="hero-description">
+                RITORIKA — заманауи онлайн кітапхана платформасы. 
+                Мұнда сіз кітап оқи аласыз, аудиокітап тыңдай аласыз, 
+                AI көмекшісімен сөйлесе аласыз және кітаптарға тапсырыс бере аласыз.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="/register" class="btn-primary">
+                    Қазір бастау
+                </a>
+
+                <a href="/books" class="btn-outline">
+                    Кітаптарды көру
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-right">
+
+            <div class="glass-card">
+
+                <div class="book-preview">
+                    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794" alt="">
+                </div>
+
+                <div class="book-info">
+
+                    <div>
+                        <h3>Atomic Habits</h3>
+                        <p>James Clear</p>
+                    </div>
+
+                    <div class="rating">
+                        4.9 ★
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- FEATURES -->
+    <!-- ===================================================== -->
+
+    <section class="features">
+
+        <h2 class="section-title">
+            Неліктен RITORIKA?
+        </h2>
+
+        <p class="section-subtitle">
+            Біз оқырмандар үшін максималды ыңғайлылық пен заманауи технологияларды біріктірдік.
+        </p>
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-book"></i>
+                </div>
+
+                <h3>Онлайн кітапхана</h3>
+
+                <p>
+                    Әлемдік деңгейдегі кітаптарды онлайн форматта оқыңыз.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-headphones"></i>
+                </div>
+
+                <h3>Аудиокітаптар</h3>
+
+                <p>
+                    Кез келген жерде аудиокітаптарды тыңдау мүмкіндігі.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+
+                <h3>AI Assistant</h3>
+
+                <p>
+                    Жасанды интеллект сізге кітап таңдауға көмектеседі.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+
+                <h3>Marketplace</h3>
+
+                <p>
+                    Қағаз кітаптарға тапсырыс беріп, үйге жеткізіңіз.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- BOOKS -->
+    <!-- ===================================================== -->
+
+    <section class="books-section">
+
+        <h2 class="section-title">
+            Танымал кітаптар
+        </h2>
+
+        <p class="section-subtitle">
+            Қазіргі таңда ең көп оқылатын және жоғары бағаланған кітаптар.
+        </p>
+
+        <div class="books-grid">
+
+            {% for book in books %}
+
+            <div class="book-card">
+
+                <div class="book-image">
+                    <img src="{{ book['image'] }}" alt="">
+                </div>
+
+                <div class="book-content">
+
+                    <div class="book-category">
+                        {{ book['category'] }}
+                    </div>
+
+                    <div class="book-title">
+                        {{ book['title'] }}
+                    </div>
+
+                    <div class="book-author">
+                        {{ book['author'] }}
+                    </div>
+
+                    <div class="book-footer">
+
+                        <div class="rating">
+                            ★ {{ book['rating'] }}
+                        </div>
+
+                        <a href="/book/{{ book['id'] }}" class="btn-outline">
+                            Ашу
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- CTA -->
+    <!-- ===================================================== -->
+
+    <section class="cta">
+
+        <div class="cta-box">
+
+            <h2>
+                RITORIKA қауымдастығына қосылыңыз
+            </h2>
+
+            <p>
+                Мыңдаған оқырмандармен бірге жаңа кітаптар ашып, 
+                өз ойларыңызбен бөлісіңіз және цифрлық кітап әлеміне еніңіз.
+            </p>
+
+            <a href="/register" class="btn-primary">
+                Тегін тіркелу
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- FOOTER -->
+    <!-- ===================================================== -->
+
+    <footer>
+
+        <p>
+            © 2026 RITORIKA. Барлық құқықтар қорғалған.
+        </p>
+
+        <div class="footer-socials">
+
+            <a href="#">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-brands fa-telegram"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

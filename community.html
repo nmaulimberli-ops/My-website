@@ -1,0 +1,1125 @@
+<!-- templates/community.html -->
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RITORIKA | Community</title>
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+:root{
+    --primary:#2563EB;
+    --primary-dark:#1D4ED8;
+    --primary-light:#60A5FA;
+    --bg:#020617;
+    --card:#0F172A;
+    --text:#E2E8F0;
+    --muted:#94A3B8;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Montserrat Alternates', sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    color:var(--text);
+    background:
+        radial-gradient(circle at top left, rgba(37,99,235,.18), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(96,165,250,.12), transparent 30%),
+        linear-gradient(135deg,#020617,#0F172A);
+    position:relative;
+}
+
+/* ===================================================== */
+/* PARTICLES */
+/* ===================================================== */
+
+.particles{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.particles span{
+    position:absolute;
+    width:10px;
+    height:10px;
+    background:rgba(255,255,255,.05);
+    border-radius:50%;
+    animation:float 20s linear infinite;
+    bottom:-120px;
+}
+
+.particles span:nth-child(1){left:10%; animation-duration:15s;}
+.particles span:nth-child(2){left:20%; animation-duration:18s; width:14px; height:14px;}
+.particles span:nth-child(3){left:35%; animation-duration:22s;}
+.particles span:nth-child(4){left:50%; animation-duration:16s;}
+.particles span:nth-child(5){left:65%; animation-duration:24s; width:16px; height:16px;}
+.particles span:nth-child(6){left:80%; animation-duration:20s;}
+.particles span:nth-child(7){left:92%; animation-duration:28s;}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-120vh) rotate(720deg);
+        opacity:0;
+    }
+
+}
+
+/* ===================================================== */
+/* SCROLLBAR */
+/* ===================================================== */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(var(--primary),var(--primary-dark));
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-track{
+    background:#020617;
+}
+
+/* ===================================================== */
+/* LINKS */
+/* ===================================================== */
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* ===================================================== */
+/* TOPBAR */
+/* ===================================================== */
+
+.topbar{
+    width:100%;
+    padding:24px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(2,6,23,.75);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(255,255,255,.06);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:800;
+    letter-spacing:2px;
+    background:linear-gradient(
+        90deg,
+        #60A5FA,
+        #2563EB,
+        #93C5FD
+    );
+    background-size:200%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:gradientMove 5s linear infinite;
+}
+
+@keyframes gradientMove{
+
+    0%{
+        background-position:0%;
+    }
+
+    100%{
+        background-position:200%;
+    }
+
+}
+
+.nav-actions{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.btn{
+    position:relative;
+    overflow:hidden;
+    padding:13px 18px;
+    border-radius:16px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    transition:.4s;
+    font-weight:700;
+    backdrop-filter:blur(12px);
+}
+
+.btn::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,.25),
+        transparent
+    );
+    transition:.6s;
+}
+
+.btn:hover::before{
+    left:100%;
+}
+
+.btn:hover{
+    background:var(--primary);
+    transform:translateY(-3px);
+    box-shadow:0 12px 30px rgba(37,99,235,.35);
+}
+
+/* ===================================================== */
+/* HERO */
+/* ===================================================== */
+
+.hero{
+    padding:70px 7% 40px;
+    text-align:center;
+    animation:fadeUp 1s ease;
+}
+
+.hero-title{
+    font-size:64px;
+    font-weight:800;
+    line-height:1.1;
+    margin-bottom:20px;
+    background:linear-gradient(90deg,#FFFFFF,#60A5FA);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-text{
+    max-width:760px;
+    margin:auto;
+    color:var(--muted);
+    line-height:1.8;
+    font-size:17px;
+}
+
+/* ===================================================== */
+/* LAYOUT */
+/* ===================================================== */
+
+.container{
+    padding:20px 7% 80px;
+    display:grid;
+    grid-template-columns:1fr 340px;
+    gap:32px;
+}
+
+@media(max-width:980px){
+
+    .container{
+        grid-template-columns:1fr;
+    }
+
+}
+
+/* ===================================================== */
+/* POST FORM */
+/* ===================================================== */
+
+.post-box{
+    margin-bottom:34px;
+    animation:fadeUp 1s ease;
+}
+
+.post-form{
+    padding:26px;
+    border-radius:30px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+.post-top{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:18px;
+}
+
+.avatar{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    box-shadow:0 10px 25px rgba(37,99,235,.3);
+}
+
+.post-top h3{
+    font-size:18px;
+}
+
+.post-top p{
+    color:var(--muted);
+    font-size:13px;
+    margin-top:4px;
+}
+
+.post-form textarea{
+    width:100%;
+    height:150px;
+    border:none;
+    outline:none;
+    resize:none;
+    border-radius:22px;
+    padding:20px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    color:white;
+    font-size:15px;
+    line-height:1.7;
+    transition:.4s;
+}
+
+.post-form textarea:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 0 5px rgba(37,99,235,.15);
+    transform:translateY(-2px);
+}
+
+.post-form textarea::placeholder{
+    color:#64748B;
+}
+
+.form-actions{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:18px;
+    flex-wrap:wrap;
+    gap:16px;
+}
+
+.form-icons{
+    display:flex;
+    gap:12px;
+}
+
+.form-icons div{
+    width:42px;
+    height:42px;
+    border-radius:14px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#94A3B8;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.form-icons div:hover{
+    background:rgba(37,99,235,.15);
+    color:#60A5FA;
+    transform:translateY(-3px);
+}
+
+.publish-btn{
+    border:none;
+    cursor:pointer;
+    padding:14px 22px;
+    border-radius:16px;
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+    color:white;
+    font-weight:700;
+    transition:.4s;
+    box-shadow:0 12px 25px rgba(37,99,235,.25);
+}
+
+.publish-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 18px 40px rgba(37,99,235,.4);
+}
+
+/* ===================================================== */
+/* POSTS */
+/* ===================================================== */
+
+.posts{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+}
+
+.post-card{
+    position:relative;
+    overflow:hidden;
+    padding:26px;
+    border-radius:30px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    transition:.5s;
+    animation:cardShow 1s ease;
+}
+
+.post-card::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,.05),
+        transparent
+    );
+    transform:translateX(-100%);
+    transition:.8s;
+}
+
+.post-card:hover::before{
+    transform:translateX(100%);
+}
+
+.post-card:hover{
+    transform:translateY(-8px);
+    border-color:rgba(37,99,235,.2);
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.25),
+        0 0 25px rgba(37,99,235,.12);
+}
+
+.post-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:18px;
+    gap:16px;
+}
+
+.user{
+    display:flex;
+    gap:14px;
+}
+
+.user-avatar{
+    width:54px;
+    height:54px;
+    border-radius:50%;
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    flex-shrink:0;
+}
+
+.user-info strong{
+    display:block;
+    color:#60A5FA;
+    font-size:17px;
+}
+
+.user-info small{
+    color:#64748B;
+}
+
+.post-menu{
+    width:42px;
+    height:42px;
+    border-radius:14px;
+    background:rgba(255,255,255,.04);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.post-menu:hover{
+    background:rgba(37,99,235,.15);
+}
+
+.post-content{
+    color:#CBD5E1;
+    line-height:1.9;
+    font-size:15px;
+    margin-bottom:22px;
+}
+
+/* ===================================================== */
+/* POST ACTIONS */
+/* ===================================================== */
+
+.post-actions{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.action-btn{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 16px;
+    border-radius:14px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.06);
+    color:#94A3B8;
+    transition:.3s;
+    cursor:pointer;
+    user-select:none;
+}
+
+.action-btn:hover{
+    transform:translateY(-3px);
+}
+
+.like:hover{
+    background:rgba(239,68,68,.12);
+    color:#F87171;
+}
+
+.comment:hover{
+    background:rgba(37,99,235,.12);
+    color:#60A5FA;
+}
+
+.share:hover{
+    background:rgba(16,185,129,.12);
+    color:#34D399;
+}
+
+/* ===================================================== */
+/* SIDEBAR */
+/* ===================================================== */
+
+.side{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+}
+
+.side-card{
+    padding:24px;
+    border-radius:28px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    animation:fadeUp 1s ease;
+}
+
+.side-card h3{
+    margin-bottom:20px;
+    font-size:22px;
+}
+
+/* ===================================================== */
+/* TRENDS */
+/* ===================================================== */
+
+.trend{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px;
+    border-radius:16px;
+    margin-bottom:12px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.06);
+    transition:.3s;
+    cursor:pointer;
+}
+
+.trend:hover{
+    transform:translateX(6px);
+    background:rgba(37,99,235,.12);
+    border-color:rgba(37,99,235,.18);
+}
+
+.trend span{
+    color:#60A5FA;
+    font-weight:700;
+}
+
+/* ===================================================== */
+/* STATS */
+/* ===================================================== */
+
+.stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.stat{
+    padding:18px;
+    border-radius:20px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.06);
+    text-align:center;
+    transition:.3s;
+}
+
+.stat:hover{
+    transform:translateY(-6px);
+    box-shadow:0 12px 30px rgba(37,99,235,.12);
+}
+
+.stat h2{
+    color:#60A5FA;
+    margin-bottom:8px;
+}
+
+.stat p{
+    color:#94A3B8;
+    font-size:14px;
+}
+
+/* ===================================================== */
+/* ONLINE USERS */
+/* ===================================================== */
+
+.online{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:14px;
+}
+
+.online-avatar{
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.online span{
+    color:#CBD5E1;
+}
+
+.dot{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#22C55E;
+    box-shadow:0 0 10px #22C55E;
+}
+
+/* ===================================================== */
+/* ANIMATIONS */
+/* ===================================================== */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes cardShow{
+
+    from{
+        opacity:0;
+        transform:translateY(40px) scale(.96);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+
+}
+
+/* ===================================================== */
+/* RESPONSIVE */
+/* ===================================================== */
+
+@media(max-width:900px){
+
+    .hero-title{
+        font-size:48px;
+    }
+
+}
+
+@media(max-width:700px){
+
+    .topbar{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .hero-title{
+        font-size:36px;
+    }
+
+    .hero-text{
+        font-size:15px;
+    }
+
+    .form-actions{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- PARTICLES -->
+<div class="particles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+
+    <div class="logo">
+        RITORIKA Community
+    </div>
+
+    <div class="nav-actions">
+
+        <a href="/dashboard" class="btn">
+            <i class="fa-solid fa-table-columns"></i>
+            Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<!-- HERO -->
+<div class="hero">
+
+    <div class="hero-title">
+        Community Space
+    </div>
+
+    <div class="hero-text">
+        Кітап сүйер қауыммен байланысыңыз, ойларыңызбен бөлісіңіз,
+        пікір қалдырыңыз және жаңа идеялар табыңыз.
+    </div>
+
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+    <!-- POSTS -->
+    <div>
+
+        <!-- CREATE POST -->
+        <div class="post-box">
+
+            <form class="post-form" method="POST">
+
+                <div class="post-top">
+
+                    <div class="avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h3>Жаңа жазба</h3>
+                        <p>Қауымдастықпен ой бөлісіңіз</p>
+                    </div>
+
+                </div>
+
+                <textarea
+                    name="content"
+                    placeholder="Не ойлайсыз? Бөлісіңіз..."
+                ></textarea>
+
+                <div class="form-actions">
+
+                    <div class="form-icons">
+
+                        <div>
+                            <i class="fa-solid fa-image"></i>
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-face-smile"></i>
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-paperclip"></i>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="publish-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Жариялау
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- POSTS -->
+        <div class="posts">
+
+            {% for p in posts %}
+
+            <div class="post-card">
+
+                <div class="post-header">
+
+                    <div class="user">
+
+                        <div class="user-avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <div class="user-info">
+
+                            <strong>{{ p['fullname'] }}</strong>
+
+                            <small>
+                                {{ p['created_at'] }}
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="post-menu">
+                        <i class="fa-solid fa-ellipsis"></i>
+                    </div>
+
+                </div>
+
+                <div class="post-content">
+                    {{ p['content'] }}
+                </div>
+
+                <div class="post-actions">
+
+                    <div class="action-btn like">
+                        <i class="fa-solid fa-heart"></i>
+                        24
+                    </div>
+
+                    <div class="action-btn comment">
+                        <i class="fa-solid fa-comment"></i>
+                        8
+                    </div>
+
+                    <div class="action-btn share">
+                        <i class="fa-solid fa-share"></i>
+                        Share
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="side">
+
+        <!-- TRENDS -->
+        <div class="side-card">
+
+            <h3>
+                🔥 Танымал тақырыптар
+            </h3>
+
+            <div class="trend">
+                <span>#books</span>
+                <small>12K posts</small>
+            </div>
+
+            <div class="trend">
+                <span>#reading</span>
+                <small>8K posts</small>
+            </div>
+
+            <div class="trend">
+                <span>#ai</span>
+                <small>4K posts</small>
+            </div>
+
+            <div class="trend">
+                <span>#ritorika</span>
+                <small>15K posts</small>
+            </div>
+
+        </div>
+
+        <!-- STATS -->
+        <div class="side-card">
+
+            <h3>
+                📊 Статистика
+            </h3>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <h2>28K+</h2>
+                    <p>Оқырман</p>
+                </div>
+
+                <div class="stat">
+                    <h2>12K+</h2>
+                    <p>Кітап</p>
+                </div>
+
+                <div class="stat">
+                    <h2>9K+</h2>
+                    <p>Пікір</p>
+                </div>
+
+                <div class="stat">
+                    <h2>4.9</h2>
+                    <p>Рейтинг</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ONLINE -->
+        <div class="side-card">
+
+            <h3>
+                🟢 Онлайн оқырмандар
+            </h3>
+
+            <div class="online">
+
+                <div class="online-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <span>Aruzhan</span>
+
+                <div class="dot"></div>
+
+            </div>
+
+            <div class="online">
+
+                <div class="online-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <span>Alihan</span>
+
+                <div class="dot"></div>
+
+            </div>
+
+            <div class="online">
+
+                <div class="online-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <span>Dias</span>
+
+                <div class="dot"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+
+/* ===================================================== */
+/* BUTTON CLICK EFFECT */
+/* ===================================================== */
+
+const buttons = document.querySelectorAll(
+    '.publish-btn, .action-btn, .btn'
+);
+
+buttons.forEach(btn => {
+
+    btn.addEventListener('click', function(){
+
+        this.style.transform = 'scale(0.94)';
+
+        setTimeout(() => {
+
+            this.style.transform = '';
+
+        }, 150);
+
+    });
+
+});
+
+/* ===================================================== */
+/* LIKE TOGGLE */
+/* ===================================================== */
+
+const likes = document.querySelectorAll('.like');
+
+likes.forEach(like => {
+
+    like.addEventListener('click', () => {
+
+        like.classList.toggle('active');
+
+        if(like.classList.contains('active')){
+
+            like.style.background = 'rgba(239,68,68,.18)';
+            like.style.color = '#F87171';
+
+        } else {
+
+            like.style.background = '';
+            like.style.color = '';
+
+        }
+
+    });
+
+});
+
+/* ===================================================== */
+/* CARD APPEAR ANIMATION */
+/* ===================================================== */
+
+const cards = document.querySelectorAll('.post-card');
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting){
+
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+
+        }
+
+    });
+
+});
+
+cards.forEach(card => {
+
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(40px)';
+    card.style.transition = '0.8s';
+
+    observer.observe(card);
+
+});
+
+/* ===================================================== */
+/* PARALLAX EFFECT */
+/* ===================================================== */
+
+document.addEventListener('mousemove', e => {
+
+    const x = e.clientX / window.innerWidth;
+    const y = e.clientY / window.innerHeight;
+
+    document.body.style.backgroundPosition =
+        `${x * 30}px ${y * 30}px`;
+
+});
+
+</script>
+
+</body>
+</html>

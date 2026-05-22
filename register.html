@@ -1,0 +1,573 @@
+<!-- templates/register.html -->
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RITORIKA | Тіркелу</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Montserrat Alternates', sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:#0F172A;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            overflow:hidden;
+            position:relative;
+            color:#E2E8F0;
+            padding:30px;
+        }
+
+        /* ===================================================== */
+        /* BACKGROUND */
+        /* ===================================================== */
+
+        .bg-circle{
+            position:absolute;
+            border-radius:50%;
+            filter:blur(90px);
+            opacity:0.18;
+        }
+
+        .bg-circle.one{
+            width:420px;
+            height:420px;
+            background:#2563EB;
+            top:-120px;
+            left:-120px;
+        }
+
+        .bg-circle.two{
+            width:360px;
+            height:360px;
+            background:#1D4ED8;
+            bottom:-120px;
+            right:-100px;
+        }
+
+        /* ===================================================== */
+        /* HOME BUTTON */
+        /* ===================================================== */
+
+        .home-btn{
+            position:absolute;
+            top:28px;
+            left:28px;
+            width:54px;
+            height:54px;
+            border-radius:16px;
+            background:rgba(255,255,255,0.05);
+            border:1px solid rgba(255,255,255,0.08);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:#E2E8F0;
+            text-decoration:none;
+            backdrop-filter:blur(16px);
+            transition:0.3s;
+            z-index:10;
+        }
+
+        .home-btn:hover{
+            background:#2563EB;
+        }
+
+        /* ===================================================== */
+        /* CONTAINER */
+        /* ===================================================== */
+
+        .register-container{
+            width:100%;
+            max-width:520px;
+            position:relative;
+            z-index:2;
+        }
+
+        .register-card{
+            width:100%;
+            background:rgba(255,255,255,0.05);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:36px;
+            padding:48px;
+            backdrop-filter:blur(18px);
+            box-shadow:0 10px 40px rgba(0,0,0,0.35);
+        }
+
+        /* ===================================================== */
+        /* HEADER */
+        /* ===================================================== */
+
+        .logo{
+            text-align:center;
+            font-size:34px;
+            font-weight:800;
+            color:#2563EB;
+            letter-spacing:2px;
+            margin-bottom:18px;
+        }
+
+        .title{
+            text-align:center;
+            font-size:36px;
+            font-weight:700;
+            margin-bottom:14px;
+        }
+
+        .subtitle{
+            text-align:center;
+            color:#94A3B8;
+            line-height:1.8;
+            margin-bottom:40px;
+            font-size:15px;
+        }
+
+        /* ===================================================== */
+        /* FLASH */
+        /* ===================================================== */
+
+        .flash-message{
+            width:100%;
+            padding:16px;
+            border-radius:16px;
+            background:rgba(239,68,68,0.12);
+            border:1px solid rgba(239,68,68,0.2);
+            color:#FCA5A5;
+            text-align:center;
+            margin-bottom:24px;
+            font-size:14px;
+        }
+
+        /* ===================================================== */
+        /* FORM */
+        /* ===================================================== */
+
+        .form-group{
+            margin-bottom:24px;
+        }
+
+        .form-label{
+            display:block;
+            margin-bottom:12px;
+            font-size:14px;
+            font-weight:600;
+            color:#CBD5E1;
+        }
+
+        .input-wrapper{
+            position:relative;
+        }
+
+        .input-wrapper i{
+            position:absolute;
+            top:50%;
+            left:18px;
+            transform:translateY(-50%);
+            color:#64748B;
+            font-size:15px;
+        }
+
+        .form-input{
+            width:100%;
+            height:58px;
+            background:rgba(255,255,255,0.05);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:18px;
+            padding:0 20px 0 52px;
+            color:#E2E8F0;
+            font-size:15px;
+            outline:none;
+            transition:0.3s;
+        }
+
+        .form-input:focus{
+            border-color:#2563EB;
+            background:rgba(255,255,255,0.08);
+            box-shadow:0 0 0 4px rgba(37,99,235,0.15);
+        }
+
+        .form-input::placeholder{
+            color:#64748B;
+        }
+
+        /* ===================================================== */
+        /* PASSWORD STRENGTH */
+        /* ===================================================== */
+
+        .password-strength{
+            width:100%;
+            height:8px;
+            background:rgba(255,255,255,0.05);
+            border-radius:20px;
+            margin-top:14px;
+            overflow:hidden;
+        }
+
+        .password-strength-bar{
+            height:100%;
+            width:0%;
+            border-radius:20px;
+            transition:0.3s;
+            background:#2563EB;
+        }
+
+        .strength-text{
+            margin-top:10px;
+            color:#94A3B8;
+            font-size:13px;
+        }
+
+        /* ===================================================== */
+        /* CHECKBOX */
+        /* ===================================================== */
+
+        .terms{
+            display:flex;
+            align-items:flex-start;
+            gap:12px;
+            margin-bottom:30px;
+        }
+
+        .terms input{
+            margin-top:3px;
+            accent-color:#2563EB;
+        }
+
+        .terms label{
+            color:#94A3B8;
+            font-size:14px;
+            line-height:1.7;
+        }
+
+        .terms a{
+            color:#2563EB;
+            text-decoration:none;
+        }
+
+        /* ===================================================== */
+        /* BUTTON */
+        /* ===================================================== */
+
+        .register-btn{
+            width:100%;
+            height:58px;
+            border:none;
+            border-radius:18px;
+            background:#2563EB;
+            color:white;
+            font-size:16px;
+            font-weight:700;
+            cursor:pointer;
+            transition:0.3s;
+            margin-bottom:24px;
+        }
+
+        .register-btn:hover{
+            background:#1D4ED8;
+            transform:translateY(-2px);
+        }
+
+        /* ===================================================== */
+        /* FOOTER */
+        /* ===================================================== */
+
+        .footer-text{
+            text-align:center;
+            color:#94A3B8;
+            font-size:14px;
+        }
+
+        .footer-text a{
+            color:#2563EB;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        .footer-text a:hover{
+            opacity:0.8;
+        }
+
+        /* ===================================================== */
+        /* RESPONSIVE */
+        /* ===================================================== */
+
+        @media(max-width:650px){
+
+            body{
+                padding:20px;
+            }
+
+            .register-card{
+                padding:36px 26px;
+                border-radius:28px;
+            }
+
+            .title{
+                font-size:30px;
+            }
+
+            .subtitle{
+                font-size:14px;
+            }
+
+            .home-btn{
+                top:18px;
+                left:18px;
+            }
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <!-- ===================================================== -->
+    <!-- BACKGROUND -->
+    <!-- ===================================================== -->
+
+    <div class="bg-circle one"></div>
+    <div class="bg-circle two"></div>
+
+    <!-- ===================================================== -->
+    <!-- HOME BUTTON -->
+    <!-- ===================================================== -->
+
+    <a href="/" class="home-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+
+    <!-- ===================================================== -->
+    <!-- REGISTER CONTAINER -->
+    <!-- ===================================================== -->
+
+    <div class="register-container">
+
+        <div class="register-card">
+
+            <!-- LOGO -->
+
+            <div class="logo">
+                RITORIKA
+            </div>
+
+            <!-- TITLE -->
+
+            <h1 class="title">
+                Жаңа аккаунт ашу
+            </h1>
+
+            <p class="subtitle">
+                RITORIKA платформасына тіркеліп, 
+                мыңдаған кітаптарға және аудиокітаптарға қол жеткізіңіз.
+            </p>
+
+            <!-- FLASH -->
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="flash-message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- FORM -->
+
+            <form method="POST">
+
+                <!-- FULL NAME -->
+
+                <div class="form-group">
+
+                    <label class="form-label">
+                        Толық аты-жөні
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
+                            type="text"
+                            name="fullname"
+                            class="form-input"
+                            placeholder="Атыңызды енгізіңіз"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label class="form-label">
+                        Электрондық пошта
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            name="email"
+                            class="form-input"
+                            placeholder="example@gmail.com"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label class="form-label">
+                        Құпия сөз
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="password"
+                            class="form-input"
+                            placeholder="••••••••"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="password-strength">
+                        <div class="password-strength-bar" id="strengthBar"></div>
+                    </div>
+
+                    <div class="strength-text" id="strengthText">
+                        Құпия сөз деңгейі
+                    </div>
+
+                </div>
+
+                <!-- TERMS -->
+
+                <div class="terms">
+
+                    <input type="checkbox" required>
+
+                    <label>
+                        Мен
+                        <a href="#">
+                            пайдалану шарттарымен
+                        </a>
+                        және
+                        <a href="#">
+                            құпиялылық саясатымен
+                        </a>
+                        келісемін.
+                    </label>
+
+                </div>
+
+                <!-- BUTTON -->
+
+                <button type="submit" class="register-btn">
+                    Тіркелу
+                </button>
+
+            </form>
+
+            <!-- FOOTER -->
+
+            <div class="footer-text">
+
+                Аккаунтыңыз бар ма?
+
+                <a href="/login">
+                    Кіру
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- SCRIPT -->
+    <!-- ===================================================== -->
+
+    <script>
+
+        const passwordInput = document.getElementById('password');
+        const strengthBar = document.getElementById('strengthBar');
+        const strengthText = document.getElementById('strengthText');
+
+        passwordInput.addEventListener('input', () => {
+
+            const value = passwordInput.value;
+            let strength = 0;
+
+            if(value.length >= 6){
+                strength += 25;
+            }
+
+            if(value.match(/[A-Z]/)){
+                strength += 25;
+            }
+
+            if(value.match(/[0-9]/)){
+                strength += 25;
+            }
+
+            if(value.match(/[^A-Za-z0-9]/)){
+                strength += 25;
+            }
+
+            strengthBar.style.width = strength + "%";
+
+            if(strength <= 25){
+                strengthText.innerHTML = "Әлсіз құпия сөз";
+            }
+            else if(strength <= 50){
+                strengthText.innerHTML = "Орташа құпия сөз";
+            }
+            else if(strength <= 75){
+                strengthText.innerHTML = "Жақсы құпия сөз";
+            }
+            else{
+                strengthText.innerHTML = "Күшті құпия сөз";
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

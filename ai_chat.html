@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RITORIKA AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Montserrat Alternates', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    background: radial-gradient(circle at top, #111827, #0B1220);
+    color:#E5E7EB;
+}
+
+/* TOPBAR */
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 7%;
+    background:rgba(255,255,255,0.04);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+    font-weight:800;
+    font-size:20px;
+    color:#3B82F6;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo i{
+    color:#60A5FA;
+}
+
+.btn{
+    padding:10px 14px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#3B82F6;
+}
+
+/* CHAT */
+.chat{
+    flex:1;
+    padding:25px 7%;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+/* MESSAGE */
+.msg{
+    max-width:720px;
+    padding:14px 16px;
+    border-radius:16px;
+    line-height:1.6;
+    font-size:14px;
+    animation:fadeIn 0.3s ease;
+    white-space:pre-wrap;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.user{
+    align-self:flex-end;
+    background:linear-gradient(135deg,#2563EB,#1D4ED8);
+    color:white;
+    border-bottom-right-radius:4px;
+}
+
+.bot{
+    align-self:flex-start;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.08);
+    border-bottom-left-radius:4px;
+}
+
+/* INPUT */
+.input-area{
+    display:flex;
+    gap:10px;
+    padding:18px 7%;
+    background:rgba(255,255,255,0.04);
+    backdrop-filter:blur(18px);
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+
+.input-area input{
+    flex:1;
+    padding:14px 16px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,0.1);
+    background:rgba(255,255,255,0.05);
+    color:white;
+    outline:none;
+    font-size:14px;
+}
+
+.input-area input:focus{
+    border-color:#3B82F6;
+}
+
+.input-area button{
+    padding:14px 18px;
+    border-radius:14px;
+    border:none;
+    background:#3B82F6;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.input-area button:hover{
+    background:#2563EB;
+}
+
+.typing{
+    font-size:12px;
+    opacity:0.7;
+    margin-left:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    <div class="logo">
+        <i class="fa-solid fa-robot"></i>
+        RITORIKA AI
+    </div>
+
+    <a href="/dashboard" class="btn">Dashboard</a>
+</div>
+
+<!-- CHAT -->
+<div class="chat" id="chat">
+
+    <div class="msg bot">
+        👋 Сәлем! Мен RITORIKA AI кітапханашымын.<br>
+        Кітап немесе тақырып жазыңыз — мен ұсынамын 📚
+    </div>
+
+</div>
+
+<!-- INPUT -->
+<div class="input-area">
+
+    <input id="text" placeholder="Мысалы: self development кітаптар...">
+
+    <button onclick="send()">
+        <i class="fa-solid fa-paper-plane"></i>
+    </button>
+
+</div>
+
+<script>
+
+function addMessage(text, type){
+    const div = document.createElement("div");
+    div.className = "msg " + type;
+    div.innerText = text;
+
+    const chat = document.getElementById("chat");
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function send(){
+
+    const input = document.getElementById("text");
+    const msg = input.value.trim();
+
+    if(!msg) return;
+
+    addMessage(msg, "user");
+    input.value = "";
+
+    // typing indicator
+    const typing = document.createElement("div");
+    typing.className = "msg bot typing";
+    typing.innerText = "AI жазып жатыр...";
+    typing.id = "typing";
+    document.getElementById("chat").appendChild(typing);
+
+    fetch("/ask-ai", {
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({message: msg})
+    })
+    .then(r => r.json())
+    .then(data => {
+
+        document.getElementById("typing").remove();
+        addMessage(data.response, "bot");
+    })
+    .catch(err => {
+        document.getElementById("typing").remove();
+        addMessage("Қате: AI жауап бермеді", "bot");
+    });
+}
+
+/* ENTER SUPPORT */
+document.getElementById("text").addEventListener("keypress", function(e){
+    if(e.key === "Enter"){
+        send();
+    }
+});
+
+</script>
+
+</body>
+</html>

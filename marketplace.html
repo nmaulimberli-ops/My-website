@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RITORIKA Marketplace</title>
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root{
+    --primary:#2563EB;
+    --primary-dark:#1D4ED8;
+    --primary-light:#60A5FA;
+    --bg:#020617;
+    --card:#0F172A;
+    --text:#E2E8F0;
+    --muted:#94A3B8;
+}
+
+/* =========================================================
+   BASE
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Montserrat Alternates', sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:
+        radial-gradient(circle at top left, rgba(37,99,235,.15), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(96,165,250,.12), transparent 30%),
+        linear-gradient(135deg,#020617,#0F172A,#111827);
+    color:var(--text);
+    overflow-x:hidden;
+    min-height:100vh;
+    position:relative;
+}
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+.particles{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    overflow:hidden;
+}
+
+.particles span{
+    position:absolute;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:rgba(255,255,255,.06);
+    animation:float 20s linear infinite;
+    bottom:-120px;
+}
+
+.particles span:nth-child(1){left:8%; animation-duration:15s;}
+.particles span:nth-child(2){left:20%; animation-duration:20s;}
+.particles span:nth-child(3){left:35%; animation-duration:17s;}
+.particles span:nth-child(4){left:50%; animation-duration:24s;}
+.particles span:nth-child(5){left:65%; animation-duration:18s;}
+.particles span:nth-child(6){left:80%; animation-duration:21s;}
+.particles span:nth-child(7){left:92%; animation-duration:26s;}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-120vh) rotate(720deg);
+        opacity:0;
+    }
+
+}
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#020617;
+}
+
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(var(--primary),var(--primary-dark));
+    border-radius:20px;
+}
+
+/* =========================================================
+   TOPBAR
+========================================================= */
+
+.topbar{
+    position:sticky;
+    top:0;
+    z-index:100;
+    padding:22px 6%;
+    background:rgba(2,6,23,.78);
+    backdrop-filter:blur(18px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:800;
+    letter-spacing:2px;
+    background:linear-gradient(
+        90deg,
+        #60A5FA,
+        #2563EB,
+        #93C5FD
+    );
+    background-size:200%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:gradientMove 5s linear infinite;
+}
+
+@keyframes gradientMove{
+
+    0%{
+        background-position:0%;
+    }
+
+    100%{
+        background-position:200%;
+    }
+
+}
+
+.nav-actions{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.nav-btn{
+    width:48px;
+    height:48px;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    transition:.4s;
+    cursor:pointer;
+}
+
+.nav-btn:hover{
+    background:var(--primary);
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px rgba(37,99,235,.3);
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+    padding:70px 6% 40px;
+    text-align:center;
+    animation:fadeUp 1s ease;
+}
+
+.hero-title{
+    font-size:68px;
+    font-weight:800;
+    line-height:1.1;
+    margin-bottom:20px;
+    background:linear-gradient(
+        90deg,
+        #FFFFFF,
+        #60A5FA
+    );
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-text{
+    max-width:760px;
+    margin:auto;
+    color:var(--muted);
+    line-height:1.8;
+    font-size:17px;
+}
+
+/* =========================================================
+   CONTROLS
+========================================================= */
+
+.controls{
+    padding:20px 6% 40px;
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    align-items:center;
+}
+
+/* SEARCH */
+
+.search{
+    flex:1;
+    min-width:280px;
+    position:relative;
+}
+
+.search i{
+    position:absolute;
+    top:50%;
+    left:18px;
+    transform:translateY(-50%);
+    color:#64748B;
+}
+
+.search input{
+    width:100%;
+    height:58px;
+    padding:0 20px 0 52px;
+    border-radius:18px;
+    border:1px solid rgba(255,255,255,.08);
+    outline:none;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(10px);
+    color:white;
+    font-size:15px;
+    transition:.4s;
+}
+
+.search input:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 0 5px rgba(37,99,235,.12);
+    transform:translateY(-2px);
+}
+
+.search input::placeholder{
+    color:#64748B;
+}
+
+/* FILTERS */
+
+.filters{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.filter{
+    border:none;
+    padding:14px 18px;
+    border-radius:16px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    color:white;
+    cursor:pointer;
+    transition:.35s;
+    font-weight:600;
+    backdrop-filter:blur(10px);
+}
+
+.filter:hover{
+    background:rgba(37,99,235,.16);
+    border-color:rgba(37,99,235,.3);
+    transform:translateY(-3px);
+    box-shadow:0 12px 24px rgba(37,99,235,.18);
+}
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:28px;
+    padding:0 6% 80px;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.card{
+    position:relative;
+    overflow:hidden;
+    border-radius:30px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(16px);
+    display:flex;
+    flex-direction:column;
+    min-height:520px;
+    transition:.5s;
+    animation:cardShow .8s ease;
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,.06),
+        transparent
+    );
+    transform:translateX(-100%);
+    transition:.8s;
+}
+
+.card:hover::before{
+    transform:translateX(100%);
+}
+
+.card:hover{
+    transform:translateY(-12px);
+    border-color:rgba(37,99,235,.2);
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.3),
+        0 0 30px rgba(37,99,235,.15);
+}
+
+/* IMAGE */
+
+.image-wrapper{
+    position:relative;
+    overflow:hidden;
+    height:260px;
+}
+
+.card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:1s;
+}
+
+.card:hover img{
+    transform:scale(1.08);
+}
+
+.badge{
+    position:absolute;
+    top:16px;
+    left:16px;
+    padding:8px 14px;
+    border-radius:14px;
+    background:rgba(37,99,235,.9);
+    backdrop-filter:blur(10px);
+    font-size:13px;
+    font-weight:700;
+}
+
+/* CONTENT */
+
+.content{
+    padding:22px;
+    display:flex;
+    flex-direction:column;
+    flex:1;
+}
+
+.title{
+    font-size:22px;
+    font-weight:800;
+    margin-bottom:8px;
+    line-height:1.4;
+}
+
+.author{
+    color:var(--muted);
+    margin-bottom:16px;
+    font-size:14px;
+}
+
+.description{
+    color:#CBD5E1;
+    line-height:1.8;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+/* META */
+
+.meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.rating{
+    color:#FACC15;
+    font-weight:700;
+}
+
+.price{
+    font-size:22px;
+    font-weight:800;
+    color:#60A5FA;
+}
+
+/* FORM */
+
+.order-form{
+    margin-top:auto;
+}
+
+.input-group{
+    position:relative;
+}
+
+.input-group i{
+    position:absolute;
+    top:50%;
+    left:16px;
+    transform:translateY(-50%);
+    color:#64748B;
+}
+
+.order-form input{
+    width:100%;
+    height:52px;
+    border:none;
+    outline:none;
+    border-radius:16px;
+    padding:0 18px 0 46px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);
+    color:white;
+    transition:.35s;
+}
+
+.order-form input:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 0 4px rgba(37,99,235,.12);
+}
+
+.order-form input::placeholder{
+    color:#64748B;
+}
+
+/* BUTTON */
+
+.btn{
+    width:100%;
+    height:54px;
+    margin-top:14px;
+    border:none;
+    border-radius:16px;
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+    color:white;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.btn::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,.3),
+        transparent
+    );
+    transition:.7s;
+}
+
+.btn:hover::before{
+    left:100%;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 15px 30px rgba(37,99,235,.35);
+}
+
+.btn:active{
+    transform:scale(.96);
+}
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.empty{
+    grid-column:1/-1;
+    text-align:center;
+    padding:90px 20px;
+    border-radius:28px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    color:#94A3B8;
+    font-size:22px;
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes cardShow{
+
+    from{
+        opacity:0;
+        transform:translateY(40px) scale(.96);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:900px){
+
+    .hero-title{
+        font-size:48px;
+    }
+
+}
+
+@media(max-width:700px){
+
+    .topbar{
+        padding:18px 5%;
+    }
+
+    .controls{
+        padding:20px 5% 30px;
+    }
+
+    .grid{
+        padding:0 5% 70px;
+    }
+
+    .hero{
+        padding:50px 5% 30px;
+    }
+
+    .hero-title{
+        font-size:36px;
+    }
+
+    .hero-text{
+        font-size:15px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PARTICLES -->
+<div class="particles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+
+    <div class="logo">
+        📦 RITORIKA Market
+    </div>
+
+    <div class="nav-actions">
+
+        <div class="nav-btn">
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+
+        <div class="nav-btn">
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- HERO -->
+<div class="hero">
+
+    <div class="hero-title">
+        Marketplace
+    </div>
+
+    <div class="hero-text">
+        Ең танымал кітаптарды сатып алыңыз,
+        жаңа білім әлеміне еніңіз және сүйікті
+        кітаптарыңызды үйіңізге жеткізіңіз.
+    </div>
+
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+
+    <!-- SEARCH -->
+    <form class="search" method="GET" action="/search">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="text"
+            name="query"
+            placeholder="Search books, authors..."
+        >
+
+    </form>
+
+    <!-- FILTERS -->
+    <form class="filters" method="GET" action="/search">
+
+        <button class="filter" name="query" value="Self Development">
+            🚀 Self Dev
+        </button>
+
+        <button class="filter" name="query" value="Finance">
+            💰 Finance
+        </button>
+
+        <button class="filter" name="query" value="Novel">
+            📚 Novel
+        </button>
+
+        <button class="filter" name="query" value="Business">
+            📈 Business
+        </button>
+
+    </form>
+
+</div>
+
+<!-- GRID -->
+<div class="grid">
+
+{% if books|length == 0 %}
+
+<div class="empty">
+    😢 Books not found
+</div>
+
+{% endif %}
+
+{% for book in books %}
+
+<div class="card">
+
+    <!-- IMAGE -->
+    <div class="image-wrapper">
+
+        <img src="{{ book['image'] }}">
+
+        <div class="badge">
+            Bestseller
+        </div>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <div class="title">
+            {{ book['title'] }}
+        </div>
+
+        <div class="author">
+            {{ book['author'] }}
+        </div>
+
+        <div class="description">
+            Discover this amazing book and expand your knowledge
+            with powerful ideas and inspiring stories.
+        </div>
+
+        <div class="meta">
+
+            <div class="rating">
+                ⭐ 4.9
+            </div>
+
+            <div class="price">
+                $24
+            </div>
+
+        </div>
+
+        <!-- FORM -->
+        <form method="POST"
+              action="/order/{{ book['id'] }}"
+              class="order-form">
+
+            <div class="input-group">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                <input
+                    type="text"
+                    name="address"
+                    placeholder="Enter delivery address"
+                    required
+                >
+
+            </div>
+
+            <button class="btn">
+                <i class="fa-solid fa-bag-shopping"></i>
+                Buy now
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+
+/* =========================================================
+   BUTTON CLICK EFFECT
+========================================================= */
+
+const buttons = document.querySelectorAll(
+    '.btn, .filter, .nav-btn'
+);
+
+buttons.forEach(btn => {
+
+    btn.addEventListener('click', function(){
+
+        this.style.transform = 'scale(.94)';
+
+        setTimeout(() => {
+
+            this.style.transform = '';
+
+        }, 150);
+
+    });
+
+});
+
+/* =========================================================
+   CARD APPEAR ANIMATION
+========================================================= */
+
+const cards = document.querySelectorAll('.card');
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting){
+
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+
+        }
+
+    });
+
+});
+
+cards.forEach(card => {
+
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(40px)';
+    card.style.transition = '.8s';
+
+    observer.observe(card);
+
+});
+
+/* =========================================================
+   PARALLAX EFFECT
+========================================================= */
+
+document.addEventListener('mousemove', e => {
+
+    const x = e.clientX / window.innerWidth;
+    const y = e.clientY / window.innerHeight;
+
+    document.body.style.backgroundPosition =
+        `${x * 30}px ${y * 30}px`;
+
+});
+
+</script>
+
+</body>
+</html>
